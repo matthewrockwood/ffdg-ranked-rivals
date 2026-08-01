@@ -9,7 +9,7 @@ export function adminClient() {
 export async function getChallengeData(): Promise<{ players: PlayerWithHistory[]; demo: boolean }> {
   const db = adminClient(); if (!db) return { players: demoPlayers, demo: true };
   const [{ data: players, error: pe }, { data: snapshots, error: se }] = await Promise.all([
-    db.from("players").select("*").order("created_at"), db.from("rank_snapshots").select("*").order("snapshot_date")
+    db.from("players").select("*").order("created_at"), db.from("rank_snapshots").select("*").order("created_at")
   ]);
   if (pe || se || !players?.length) return { players: demoPlayers, demo: true };
   return { players: (players as Player[]).map(p => ({ ...p, snapshots: (snapshots as RankSnapshot[]).filter(s => s.player_id === p.id) })), demo: false };
